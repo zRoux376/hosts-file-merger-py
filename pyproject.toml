@@ -1,6 +1,6 @@
 [project]
 name = "hosts-file-merger-py"
-version = "0.1.0"
+version = "0.1.1"
 description = "Combines several hosts files into one, preserving comments and resolving conflicting entries."
 requires-python = ">=3.10"
 dependencies = []
