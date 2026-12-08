@@ -49,3 +49,10 @@ A line that contains an address but no hostname (for example `127.0.0.1` on
 its own) is not a usable hosts entry. Rather than dropping it silently, the
 parser preserves it verbatim as text, so a round-trip through `HostsFile`
 never loses input. It simply does not participate in merging.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
